@@ -1,0 +1,1 @@
+Testkandidat, keine Produktivfreigabe. Browserprüfung blockiert. Vor Nutzung vollständige JSON-Sicherung erstellen; nur isoliertes Testprofil verwenden. Alte Projektunterlagen unverändert.
