@@ -1,0 +1,1 @@
+E1.1: explizite historische Teilmannschaftskader nach Bestätigung; Altspiele unverändert mit E1-Heuristik. Unbestätigte relevante Gruppen: Q undefiniert bei expliziten Kadern. Browserprüfung und spezifischer Excel-Sichttest offen.

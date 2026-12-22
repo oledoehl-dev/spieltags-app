@@ -1,0 +1,4 @@
+V0.9.4-e4 – Zwischenstand, NICHT zur Praxisfreigabe.
+35 Node-Testskripte erfolgreich, einschließlich vier neuer E4-Assertions.
+Historische Ergebnisänderungen bei verknüpften Duellen werden vor Speicherung geprüft. Backup-/Merge-Validierung prüft spiegelbildliche Ergebnisse, Dauer und Format bei zwei Perspektiven. Einzelne Perspektiven bleiben zulässig. Pausen werden bei plausiblen Wandzeitankern aus Einsatzintervallen ausgespart. Geräteuhrabweichungen bleiben ungelöst.
+Offen: Kennzeichnung vor Anpfiff, verwaiste Perspektiven, Warnungen im Merge/Export, einheitliche Spieltagsfilter, vollständiger App-Excel-Zellwertvergleich, historische Q-Sonderfälle, exakter Abgleich der 34 Originalentscheidungen, reale Browserprüfung. Keine Praxisabnahme.
