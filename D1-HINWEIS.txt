@@ -1,0 +1,1 @@
+D1 Testkandidat: Teilmannschaften lokal anlegen und wechseln, historische Zuordnung. Gruppen-Zusammenführung bis D2 gesperrt. Keine neuen Statistikberechnungen. Browser-Praxisabnahme ausstehend. Vor Update JSON sichern.

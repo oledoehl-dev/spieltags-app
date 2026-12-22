@@ -1,0 +1,1 @@
+D2 Testkandidat: gemeinsame Vorbereitung als vollständige JSON-Sicherung auf zweitem Testgerät wiederherstellen. Beide Geräte schließen Spieltag ab, danach zusammenführen. Offene Spieltage nicht zusammenführbar. Keine produktive Freigabe. D3/E ausstehend.
