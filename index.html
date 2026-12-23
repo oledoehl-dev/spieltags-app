@@ -281,10 +281,43 @@ body:has(#app[data-page=live] .live-dock) > #pwaStatus { display: none; }
 .live-events button { grid-column: span 2; }
 .live-events button:nth-child(-n+4) { grid-column: span 3; }
 .live-events button { padding: 4px; font-size: .8125rem; min-height: 44px; }
+.live-events button:nth-child(-n+4) {
+  min-height: 62px;
+  padding: 8px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
 .live-events button:first-child { color: var(--design-on-primary, #fff); background: var(--design-primary, var(--club-ink)); border-color: var(--design-primary, var(--club-ink)); }
 .live-events button:nth-child(2) { color: var(--design-on-secondary, #fff); background: var(--design-secondary, var(--ink)); border-color: var(--design-secondary, var(--ink)); }
 #app[data-page=live] .layout { grid-template-columns: minmax(0,1.7fr) minmax(0,1fr); }
-#app[data-page=live] .penalty { padding: 6px; }
+#app[data-page=live] .layout > section + section {
+  display: grid;
+  grid-template-columns: minmax(0, 5rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 6px 8px;
+}
+#app[data-page=live] .layout > section + section h2 {
+  margin: 0;
+  align-self: start;
+  padding: 11px 0 0;
+  font-size: 1rem;
+}
+#app[data-page=live] .layout > section + section .bench {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 4.25rem), 1fr));
+  gap: 4px;
+}
+#app[data-page=live] .layout > section + section .slot {
+  min-height: 44px;
+  padding: 3px 4px;
+}
+#app[data-page=live] .layout > section + section .slot b {
+  font-size: .8125rem;
+  line-height: 1.15;
+}
+#app[data-page=live] .penalty { padding: 2px; }
+
 #app[data-page=prep] .prep-header { background: var(--surface-muted); }
 .active-dot { display: inline-block; width: .62rem; height: .62rem; border-radius: 50%; background: #297e51; }
 .time-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; border-bottom: 1px solid var(--line); padding: 7px 0; }
@@ -325,7 +358,7 @@ body:has(#app[data-page=live] .live-dock) > #pwaStatus { display: none; }
 @media (max-height: 430px) {
   .live-dock { position: relative; }
 }
-</style><header><strong><span>SC</span> FREIBURG <small>· U12</small></strong><small>V0.9.4-f5 · Design-Test 3</small></header><div id="pwaStatus" role="status"></div><details class="system-tools" id="systemTools"><summary>Einstellungen · Speicher &amp; Updates</summary><button onclick="identityDialog()">Mannschaft &amp; Geräteidentität</button> <button onclick="go('setup')">Ersteinrichtung</button> <button onclick="appearanceDialog()">Vereinsfarben</button> <button onclick="touchSettings()">Touch-Bedienung</button><div class="row"><button onclick="requestPersistence()">Speicher schützen</button> <button onclick="checkUpdate()">Update prüfen</button> <button id="applyUpdate" hidden onclick="applyUpdate()">Update installieren</button> <button onclick="exportData(true)">Alle Daten sichern</button></div></details><main id="app"></main><dialog id="modal"></dialog><script>
+</style><header><strong><span>SC</span> FREIBURG <small>· U12</small></strong><small>V0.9.4-f5 · Design-Test 4</small></header><div id="pwaStatus" role="status"></div><details class="system-tools" id="systemTools"><summary>Einstellungen · Speicher &amp; Updates</summary><button onclick="identityDialog()">Mannschaft &amp; Geräteidentität</button> <button onclick="go('setup')">Ersteinrichtung</button> <button onclick="appearanceDialog()">Vereinsfarben</button> <button onclick="touchSettings()">Touch-Bedienung</button><div class="row"><button onclick="requestPersistence()">Speicher schützen</button> <button onclick="checkUpdate()">Update prüfen</button> <button id="applyUpdate" hidden onclick="applyUpdate()">Update installieren</button> <button onclick="exportData(true)">Alle Daten sichern</button></div></details><main id="app"></main><dialog id="modal"></dialog><script>
 'use strict';const KEY='sc-coach-v01';const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const id=()=>crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);const names=['Braun','Weber','Schmid','Hofmann','Schneider','Keller','Wagner','Becker','Lang','Roth','Huber','Graf'];const initial=()=>({players:names.map((n,i)=>({id:'p'+i,first:'',last:n,status:'Kader',dob:''})),field:names.slice(0,7).map((_,i)=>'p'+i),bench:['p7','p8','p9'],inactive:['p10','p11'],date:new Date().toISOString().slice(0,10),opponent:'',formation:'2-3-1',prepared:false});let s=initial();let db=null;let storageReady=false,dirty=false,waitingWorker=null,storageWarning='',cacheReady=false;let page='home',selected=null,saveError=false;
 // The local marker guards old F4 clients. The backup schema (storageEpoch) stays compatible.
 const F5_MARKER='2', F5_STATE='current-f5', MIGRATION_RECEIPT='f5-cleanup';
@@ -639,7 +672,7 @@ function homeHTML() {
         <h2 id="home-team-title">Mannschaft</h2>
         <div class="home-tiles">${cards.map(([target,label])=>`<button type="button" onclick="go('${target}')">${homeIcon(target)}<span>${label}</span></button>`).join('')}</div>
       </section>
-      <p class="home-foot" id="homeOffline">${cacheReady?'Offline verfügbar':'Offline-Speicherung wird geprüft'} · Design-Test 3</p>
+      <p class="home-foot" id="homeOffline">${cacheReady?'Offline verfügbar':'Offline-Speicherung wird geprüft'} · Design-Test 4</p>
     </div>
   </div>`;
 }
@@ -1299,7 +1332,7 @@ function installBackGuard(){try{if(!history.state?.scGuard){history.replaceState
 function startUI(){normalize();initDays();if(s.match&&locked())page='live';render();if(s.match?.pendingClose)closeDialog();else if(s.match?.goalDraft&&s.match.status==='running')showGoal();installBackGuard();setInterval(()=>{let c=$('#clock');if(c)c.textContent=shortClock(elapsed());refreshLiveTimes()},250);}
 
 
-function hasLocalSnapshot(){return storageReady}function updateStatus(){if(blocked)return;let el=$('#pwaStatus');if(!el)return;el.textContent=(navigator.onLine?'Netz verfügbar':'Offline')+' · '+(!storageReady?'Daten werden geprüft':saveError?'Speicherfehler – JSON sichern':dirty?'Sicherung läuft':'Lokal gespeichert')+' · '+(cacheReady?'Offline-App bereit':'Offline-App noch nicht bestätigt')+(storageWarning?' · '+storageWarning:'');const home=$('#homeStorage');if(home){home.textContent=homeStorageText();home.dataset.state=saveError?'error':dirty||!storageReady?'busy':'ready';}const offline=$('#homeOffline');if(offline)offline.textContent=(cacheReady?'Offline verfügbar':'Offline-Speicherung wird geprüft')+' · Design-Test 3';let retry=$('#retrySave');if(!retry&&el.parentElement){retry=document.createElement('button');retry.id='retrySave';retry.textContent='Speicherung erneut versuchen';retry.onclick=()=>save();el.parentElement.append(retry)}if(retry)retry.hidden=!saveError||dirty||!storageReady;let btn=$('#applyUpdate');if(btn)btn.hidden=!waitingWorker;}
+function hasLocalSnapshot(){return storageReady}function updateStatus(){if(blocked)return;let el=$('#pwaStatus');if(!el)return;el.textContent=(navigator.onLine?'Netz verfügbar':'Offline')+' · '+(!storageReady?'Daten werden geprüft':saveError?'Speicherfehler – JSON sichern':dirty?'Sicherung läuft':'Lokal gespeichert')+' · '+(cacheReady?'Offline-App bereit':'Offline-App noch nicht bestätigt')+(storageWarning?' · '+storageWarning:'');const home=$('#homeStorage');if(home){home.textContent=homeStorageText();home.dataset.state=saveError?'error':dirty||!storageReady?'busy':'ready';}const offline=$('#homeOffline');if(offline)offline.textContent=(cacheReady?'Offline verfügbar':'Offline-Speicherung wird geprüft')+' · Design-Test 4';let retry=$('#retrySave');if(!retry&&el.parentElement){retry=document.createElement('button');retry.id='retrySave';retry.textContent='Speicherung erneut versuchen';retry.onclick=()=>save();el.parentElement.append(retry)}if(retry)retry.hidden=!saveError||dirty||!storageReady;let btn=$('#applyUpdate');if(btn)btn.hidden=!waitingWorker;}
 async function storageCapacity(){try{let e=await navigator.storage.estimate();if(e.quota&&e.usage/e.quota>=0.8){storageWarning='Speicher zu mindestens 80 % belegt – bitte externe JSON-Sicherung erstellen';updateStatus()}}catch{}}async function requestPersistence(){try{let ok=await navigator.storage.persist();let e=await navigator.storage.estimate();storageWarning=(ok?'Dauerhafter Speicher gewährt':'Dauerhafter Speicher nicht gewährt')+' · '+Math.round((e.usage||0)/1024)+' KB belegt';}catch{storageWarning='Speicherschutz nicht verfügbar';}updateStatus()}
 let registration=null;async function checkUpdate(){try{if(!registration)throw Error('HTTPS oder localhost erforderlich');await registration.update();waitingWorker=registration.waiting;updateStatus();if(!waitingWorker)alert('Kein bereitstehendes Update.');}catch(e){alert(e.message)}}
 function applyUpdate(){if(!writeAllowed()||!storageReady||mergeBusy||operationBusy)return alert('Update erst nach Abschluss der Speicherung.');if(locked()||s.match?.pendingClose||$('#modal').open)return alert('Update erst nach Spielabschluss und Schließen aller Dialoge.');if(dirty||saveError)return alert('Speicherung noch nicht bestätigt.');if(!waitingWorker)return;if(!confirm('JSON-Sicherung herunterladen und Update installieren?'))return;if(!download('SC_vor_Update.json',JSON.stringify(backup(s),null,2),'application/json',true))return;waitingWorker.postMessage({type:'ACTIVATE'});}
